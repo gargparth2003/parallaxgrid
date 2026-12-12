@@ -1,21 +1,21 @@
 {
-  "id": 49006841391,
-  "commit": "b72661516661508fdf4ce40561934e8eaaf3946b",
-  "url": "https://github.com/gargparth2003/parallaxgrid/actions/runs/49006841391",
-  "jobUrl": "https://github.com/gargparth2003/parallaxgrid/actions/runs/49006841391/job/150736333420",
+  "id": 49017634378,
+  "commit": "0b898f62fcc74e0de184f974ec6cd15b1b3a00af",
+  "url": "https://github.com/gargparth2003/parallaxgrid/actions/runs/49017634378",
+  "jobUrl": "https://github.com/gargparth2003/parallaxgrid/actions/runs/49017634378/job/150771421820",
   "conclusion": "success",
   "date": "2026-12-12",
-  "durationSeconds": 46,
+  "durationSeconds": 68,
   "steps": [
     {
       "name": "actions/checkout@v4",
       "conclusion": "success",
-      "seconds": 1
+      "seconds": 2
     },
     {
       "name": "actions/setup-node@v4",
       "conclusion": "success",
-      "seconds": 0
+      "seconds": 4
     },
     {
       "name": "npm ci",
@@ -25,12 +25,12 @@
     {
       "name": "gitleaks/gitleaks-action@v2",
       "conclusion": "success",
-      "seconds": 4
+      "seconds": 3
     },
     {
       "name": "npm test",
       "conclusion": "success",
-      "seconds": 0
+      "seconds": 1
     },
     {
       "name": "npm run typecheck",
@@ -50,12 +50,12 @@
     {
       "name": "npx playwright install --with-deps chromium",
       "conclusion": "success",
-      "seconds": 22
+      "seconds": 20
     },
     {
       "name": "npm run test:e2e",
       "conclusion": "success",
-      "seconds": 6
+      "seconds": 25
     },
     {
       "name": "mkdir -p artifacts && cp -R dist artifacts/site",
@@ -65,7 +65,7 @@
     {
       "name": "actions/upload-artifact@v4",
       "conclusion": "success",
-      "seconds": 1
+      "seconds": 2
     }
   ]
 }

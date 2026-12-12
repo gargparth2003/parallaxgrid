@@ -24,8 +24,10 @@ jobs:
       - run: npm audit --audit-level=high
       - run: npx playwright install --with-deps chromium
       - run: npm run test:e2e
+        env:
+          PG_EVIDENCE_DIR: artifacts/browser
       - run: mkdir -p artifacts && cp -R dist artifacts/site
       - uses: actions/upload-artifact@v4
         with:
-          name: parallaxgrid-static-demo
-          path: artifacts/site
+          name: parallaxgrid-release-evidence
+          path: artifacts/

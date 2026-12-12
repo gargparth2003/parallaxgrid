@@ -162,6 +162,8 @@ function App() {
   const [approval, setApproval] = useState<ApprovalRequest | null>(null);
   const [notice, setNotice] = useState('');
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
+  const navDrawer = useRef<HTMLElement>(null);
+  const navToggle = useRef<HTMLButtonElement>(null);
   const [profileOpen, setProfileOpen] = useState(false);
   const [securityProvider, setSecurityProvider] = useState('simulation');
   const [securityRegion, setSecurityRegion] = useState('local');
@@ -170,6 +172,15 @@ function App() {
   const [policyScenario, setPolicyScenario] = useState('custom');
   const [policyEvents, setPolicyEvents] = useState<{ at: string; decision: string; rule: string }[]>([]);
   const [securityChecks, setSecurityChecks] = useState(() => parseStorage<number>('pg-policy-checks', 0));
+
+  useEffect(() => {
+    if (mobileNavOpen) navDrawer.current?.querySelector<HTMLButtonElement>('.nav-item[aria-current="page"]')?.focus();
+  }, [mobileNavOpen]);
+
+  const closeMobileNav = () => {
+    setMobileNavOpen(false);
+    if (window.innerWidth <= 760) navToggle.current?.focus();
+  };
 
   const selectionChanged = useCallback(({ nodes }: { nodes: Node[] }) => {
     if (nodes[0]) setSelectedNodeId(nodes[0].id);
@@ -447,23 +458,33 @@ function App() {
   const resilientExample = TEMPLATES[2] as Workflow;
 
   return <div className="app-shell">
-    {mobileNavOpen && <button className="nav-scrim" aria-label="Close navigation" onClick={() => setMobileNavOpen(false)} />}
-    <aside className={`sidebar ${mobileNavOpen ? 'sidebar-open' : ''}`} aria-label="Primary navigation">
-      <a className="brand" href="#overview" onClick={event => { event.preventDefault(); setPage('Overview'); setMobileNavOpen(false); }}>
+    {mobileNavOpen && <button className="nav-scrim" tabIndex={-1} aria-label="Close navigation" onClick={closeMobileNav} />}
+    <aside id="app-navigation" ref={navDrawer} className={`sidebar ${mobileNavOpen ? 'sidebar-open' : ''}`} aria-label="Primary navigation" onKeyDown={event => {
+      if (!mobileNavOpen) return;
+      if (event.key === 'Escape') { event.preventDefault(); closeMobileNav(); }
+      if (event.key === 'Tab') {
+        const items = event.currentTarget.querySelectorAll<HTMLElement>('a, button');
+        const first = items[0];
+        const last = items[items.length - 1];
+        if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
+        if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
+      }
+    }}>
+      <a className="brand" href="#overview" onClick={event => { event.preventDefault(); setPage('Overview'); if (mobileNavOpen) closeMobileNav(); }}>
         <span className="logo"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 3 35 11.5v17L20 37 5 28.5v-17Z" /><path d="M11 26V14h5a3 3 0 0 1 0 6h-5m18-5a5 5 0 1 0 0 10v-5h-4" /></svg></span>
         <span className="brand-copy"><strong>ParallaxGrid</strong><small>AI WORKFLOW CONTROL</small></span>
       </a>
       <p className="nav-caption">WORKSPACE</p>
-      <nav className="nav-list">{pages.map((item, index) => <button key={item} className={`nav-item ${page === item ? 'selected' : ''}`} aria-label={item} aria-current={page === item ? 'page' : undefined} onClick={() => { setPage(item); setMobileNavOpen(false); }}><span className="nav-icon" aria-hidden="true">{['◫', '⌘', '⬡', '◷', '⇢'][index]}</span><span>{item}</span></button>)}</nav>
+      <nav className="nav-list">{pages.map((item, index) => <button key={item} className={`nav-item ${page === item ? 'selected' : ''}`} aria-label={item} aria-current={page === item ? 'page' : undefined} onClick={() => { setPage(item); if (mobileNavOpen) closeMobileNav(); }}><span className="nav-icon" aria-hidden="true">{['◫', '⌘', '⬡', '◷', '⇢'][index]}</span><span>{item}</span></button>)}</nav>
       <div className="sidebar-bottom">
         <div className="mode-dot" />
         <span><strong>Simulation mode</strong><small>Local · no credentials</small></span>
       </div>
-      <button className="profile-button" onClick={() => setProfileOpen(true)}><span className="profile-avatar">PG</span><span><strong>Parth Garg</strong><small>Cloud &amp; AI infrastructure</small></span><span className="profile-more" aria-hidden="true">···</span></button>
+      <button className="profile-button" onClick={() => { if (mobileNavOpen) closeMobileNav(); setProfileOpen(true); }}><span className="profile-avatar">PG</span><span><strong>Parth Garg</strong><small>Cloud &amp; AI infrastructure</small></span><span className="profile-more" aria-hidden="true">···</span></button>
     </aside>
     <main className="main-content">
       <header className="topbar">
-        <button className="mobile-menu" aria-expanded={mobileNavOpen} aria-label="Open navigation" onClick={() => setMobileNavOpen(true)}><span /><span /><span /></button>
+        <button className="mobile-menu" ref={navToggle} aria-controls="app-navigation" aria-expanded={mobileNavOpen} aria-label="Open navigation" onClick={() => setMobileNavOpen(true)}><span /><span /><span /></button>
         <div className="page-heading"><div className="breadcrumb">PARALLAXGRID <span>/</span> {page.toUpperCase()}</div><h1>{pageTitles[page]}</h1><p>{pageDescription[page]}</p></div>
         <div className="topbar-actions"><span className="mode-badge"><span className="mode-dot" />SIMULATION</span><a className="docs-link" href="https://github.com/gargparth2003/parallaxgrid#readme" target="_blank" rel="noreferrer">Documentation <span aria-hidden="true">↗</span></a>{page === 'Workflows' && <button className="button button-primary header-create" onClick={createWorkflow}>New workflow</button>}</div>
       </header>
@@ -586,7 +607,7 @@ function App() {
             <div className="security-actions"><button className="button button-secondary" onClick={() => testPolicy('unknown-provider', securityInput)}>Test prohibited provider</button><button className="button button-primary" onClick={runPolicyScenario}>Evaluate request</button></div>
           </section>
           <section className="surface security-result"><div className="section-heading"><div><h2>Policy decision</h2><p>Latest local evaluation</p></div></div>
-            {securityResult ? <><div className={`decision-card ${securityResult.allowed ? 'decision-allow' : 'decision-deny'}`}><span className="decision-icon">{securityResult.allowed ? '✓' : '×'}</span><div><strong>{securityResult.allowed ? 'Request allowed' : 'Request denied'}</strong><span>{securityResult.allowed ? 'Provider, region, and size checks passed.' : securityResult.reasons.join(' · ')}</span></div></div><div className="decision-list"><Decision label="Provider allowlist" pass={DEFAULT_POLICY.providers.includes(securityProvider)} detail={securityProvider} /><Decision label="Region allowlist" pass={DEFAULT_POLICY.regions.includes(securityRegion)} detail={securityRegion} /><Decision label="Input size" pass={securityResult.inputBytes <= DEFAULT_POLICY.maxInputBytes} detail={`${securityResult.inputBytes} / ${DEFAULT_POLICY.maxInputBytes} bytes`} /><Decision label="Sensitive input" pass detail={redactSensitive(securityInput) !== securityInput ? 'Pattern matched and redacted' : 'No supported secret pattern found'} /></div><div className="redaction-preview"><span>REDACTED INPUT PREVIEW</span><pre>{securityResult.input}</pre></div></> : <EmptyState title="No policy decision yet" text="Choose a request scenario and run a check to see each policy result." action="Run an initial check" onAction={() => testPolicy('unknown-provider', securityInput)} />}
+            {securityResult ? <><div className={`decision-card ${securityResult.allowed ? 'decision-allow' : 'decision-deny'}`}><span className="decision-icon">{securityResult.allowed ? '✓' : '×'}</span><div><strong>{securityResult.allowed ? 'Request allowed' : 'Request denied'}</strong><span>{securityResult.allowed ? 'Provider, region, and size checks passed.' : securityResult.reasons.join(' · ')}</span></div></div><div className="decision-list"><Decision label="Provider allowlist" pass={DEFAULT_POLICY.providers.includes(securityProvider)} detail={securityProvider} /><Decision label="Region allowlist" pass={DEFAULT_POLICY.regions.includes(securityRegion)} detail={securityRegion} /><Decision label="Input size" pass={securityResult.inputBytes <= DEFAULT_POLICY.maxInputBytes} detail={`${securityResult.inputBytes} / ${DEFAULT_POLICY.maxInputBytes} bytes`} /><Decision label="Sensitive input" pass detail={redactSensitive(securityInput) !== securityInput ? 'Pattern matched and redacted' : 'No supported secret pattern found'} /></div><div className="redaction-preview"><span>REDACTED INPUT PREVIEW</span><pre>{securityResult.input.slice(0, 600)}{securityResult.input.length > 600 ? '… (preview limited to 600 characters)' : ''}</pre></div></> : <EmptyState title="No policy decision yet" text="Choose a request scenario and run a check to see each policy result." action="Run an initial check" onAction={() => testPolicy('unknown-provider', securityInput)} />}
           </section>
         </div>
         <section className="surface policy-rules"><div className="section-heading"><div><h2>Active demo policy</h2><p>These are client-side demonstration controls, not server-side access controls.</p></div></div><div className="rule-grid"><div><span>ALLOWED PROVIDERS</span><strong>simulation, simulation-fallback</strong></div><div><span>ALLOWED REGION</span><strong>local</strong></div><div><span>MAX INPUT</span><strong>16 KB</strong></div><div><span>SECRET HANDLING</span><strong>Recognized patterns redacted</strong></div></div></section>

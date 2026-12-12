@@ -203,6 +203,10 @@ test('Journey 11: mobile navigation, workflow run and all page layouts have no h
   }
   await page.setViewportSize({ width: 390, height: 844 });
   await page.getByRole('button', { name: 'Open navigation' }).click();
+  await expect(nav(page, 'Pipelines')).toBeFocused();
+  await page.keyboard.press('Escape');
+  await expect(page.getByRole('button', { name: 'Open navigation' })).toBeFocused();
+  await page.keyboard.press('Enter');
   await nav(page, 'Overview').click();
   await page.getByRole('button', { name: /Run example workflow/ }).click();
   await expect(page.locator('.execution-output')).toContainText('"state": "Completed"');

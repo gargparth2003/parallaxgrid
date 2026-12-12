@@ -12,7 +12,7 @@ Updated: 2026-12-12
 - npm audit: 0 vulnerabilities. Gitleaks full-tree scan: no findings (generated dist and browser artifacts are allowlisted).
 - Benchmark, latest run of 100 local simulations on Node v26.13.1 macOS ARM64: p50 0.029 ms, p95 0.135 ms, mean 0.167 ms, 5,991 runs/s. This excludes model/provider latency.
 - Screenshot: docs/evidence/parallaxgrid-overview.png.
-- GitHub: https://github.com/gargparth2003/parallaxgrid; commit 52920b2 CI run 49006281120 passed.
+- GitHub: https://github.com/gargparth2003/parallaxgrid; commit afed577 CI run 49006509502 passed.
 - Vercel Hobby deployment: https://parallaxgrid-parth.vercel.app is READY; latest live browser suite passes 5/5.
 - Portfolio: https://parthgarg.vercel.app/projects/parallaxgrid; portfolio commit d6fbf37; quality run 49006210329 passed; route/image return HTTP 200.
 - LinkedIn package is under docs/launch/.
@@ -34,4 +34,4 @@ Updated: 2026-12-12
 4. No formal WCAG conformance audit, only axe serious/critical scan.
 5. Do not tag v1.0.0 until these explicitly unmet acceptance items are resolved.
 
-Latest ParallaxGrid commit: 52920b2. Portfolio commit: d6fbf37.
+Latest ParallaxGrid commit: afed577. Portfolio commit: d6fbf37.

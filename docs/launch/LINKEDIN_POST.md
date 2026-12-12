@@ -8,8 +8,8 @@ Current verification: 8 engine tests and 3 Playwright browser tests pass; the Vi
 
 I wanted to explore how orchestration safety can be made visible and testable without requiring cloud credentials or paid infrastructure. The project is still a demo, with production provider adapters and hosted deployment as known gaps.
 
-Repository: publish link after verified release
-Live demo: add only after public smoke test
-Portfolio case study: add after portfolio integration
+Repository: https://github.com/gargparth2003/parallaxgrid
+Live demo: https://parallaxgrid-parth.vercel.app
+Portfolio case study: https://parthgarg.vercel.app/projects/parallaxgrid
 
 #AIEngineering #CloudSecurity #DevSecOps #OpenSource

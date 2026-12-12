@@ -8,7 +8,7 @@ Updated: 2026-12-12
 - Four deterministic, credential-free DAG templates; graph connection and movement affect actual workflow validation and execution.
 - Simulation only; no external model calls or provider credentials.
 - Local production build passes; strict TypeScript check passes.
-- Unit tests: 11/11 pass. Playwright: 5/5 pass locally, covering execution, security checks, mobile layout, axe serious/critical findings, node creation and validated JSON import.
+- Unit tests: 11/11 pass. Playwright: 5/5 pass locally, covering execution, security checks, mobile layout, a full axe WCAG 2.1 A/AA scan on Overview, node creation and validated JSON import.
 - npm audit: 0 vulnerabilities. Gitleaks full-tree scan: no findings (generated dist and browser artifacts are allowlisted).
 - Benchmark, latest run of 100 local simulations on Node v26.13.1 macOS ARM64: p50 0.029 ms, p95 0.135 ms, mean 0.167 ms, 5,991 runs/s. This excludes model/provider latency.
 - Screenshot: docs/evidence/parallaxgrid-overview.png.
@@ -31,7 +31,7 @@ Updated: 2026-12-12
 1. Cloud provider adapters and credentials-backed contract boundaries are not implemented.
 2. No actual timeout/rate-limit/invalid-response or policy-denied fallback simulation controls.
 3. No durable server-side execution/audit state or production authorization.
-4. No formal WCAG conformance audit, only axe serious/critical scan.
+4. Axe scanned the Overview page for WCAG 2.1 A/AA; no formal site-wide conformance audit.
 5. Do not tag v1.0.0 until these explicitly unmet acceptance items are resolved.
 
 Latest ParallaxGrid commit: afed577. Portfolio commit: d6fbf37.

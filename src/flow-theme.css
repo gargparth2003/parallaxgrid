@@ -1,1 +1,41 @@
-.react-flow__node-default{background:transparent;border:0;padding:0;color:#edf2fb;width:160px}.react-flow__node-default.selected{box-shadow:none}.react-flow__node-default .flowcard{background:#111b2a;border:1px solid #35465d;border-radius:7px;padding:14px 10px;min-height:76px;box-shadow:0 8px 22px #030711}.react-flow__node-default .flowcard small{display:block;color:#4edcc0;font-size:10px;letter-spacing:1px;margin-bottom:5px}.react-flow__node-default .flowcard b{font-size:13px}.react-flow__handle{background:#4edcc0;border:2px solid #11222c}.react-flow__minimap{background:#101927!important;border:1px solid #2b3a50}.react-flow__minimap-mask{fill:rgba(5,10,20,.68)}.react-flow__controls{background:#101927;border:1px solid #29364a}.react-flow__controls-button{background:#101927!important;fill:#dce6f3!important;border-color:#29364a!important}.toolbar button{white-space:nowrap}.main .panel>label{display:block;margin-top:10px;color:#8292a9;font-size:10px;letter-spacing:1px}
+.react-flow { font-family: inherit; }
+.react-flow__pane { cursor: grab; }
+.react-flow__pane:active { cursor: grabbing; }
+.react-flow__node-workflowNode { width: 174px; padding: 0; border: 0; border-radius: 9px; background: transparent; box-shadow: none; }
+.react-flow__node-workflowNode.selected .workflow-node-card { border-color: #60a5fa; box-shadow: 0 0 0 3px rgba(59, 130, 246, .13), 0 2px 7px rgba(15, 23, 42, .06); }
+.workflow-node-card { position: relative; display: grid; min-height: 74px; align-content: center; gap: 6px; padding: 11px 12px; border: 1px solid #d8e1ed; border-radius: 8px; color: #27344a; background: #fff; box-shadow: 0 2px 5px rgba(15, 23, 42, .055); transition: border-color .15s ease, box-shadow .15s ease; }
+.workflow-node-card:hover { border-color: #b7c4d5; box-shadow: 0 3px 9px rgba(15, 23, 42, .08); }
+.workflow-node-card strong { overflow: hidden; font-size: 10px; font-weight: 650; text-overflow: ellipsis; white-space: nowrap; }
+.node-kind { display: inline-flex; align-items: center; gap: 6px; color: #6a778b; font-size: 8px; font-weight: 660; letter-spacing: .3px; text-transform: uppercase; }
+.node-dot { width: 6px; height: 6px; border-radius: 50%; }
+.tone-blue .node-kind { color: #1d4ed8; }.tone-teal .node-kind { color: #0f766e; }.tone-violet .node-kind { color: #6d28d9; }.tone-amber .node-kind { color: #a16207; }.tone-green .node-kind { color: #15803d; }
+.react-flow__handle { width: 8px; height: 8px; border: 2px solid #fff; background: #94a3b8; box-shadow: 0 0 0 1px #94a3b8; }
+.react-flow__handle-left { left: -5px; }.react-flow__handle-right { right: -5px; }
+.react-flow__handle-top { top: -5px; }.react-flow__handle-bottom { bottom: -5px; }
+.react-flow__handle-left.source, .react-flow__handle-right.source { top: calc(50% + 7px); }
+.react-flow__handle-left.target, .react-flow__handle-right.target { top: calc(50% - 7px); }
+.react-flow__handle-top.source, .react-flow__handle-bottom.source { left: calc(50% + 7px); }
+.react-flow__handle-top.target, .react-flow__handle-bottom.target { left: calc(50% - 7px); }
+.react-flow__handle-left.source, .react-flow__handle-top.source, .react-flow__handle-right.target, .react-flow__handle-bottom.target { opacity: .4; }
+.workflow-node-card:hover .react-flow__handle { opacity: 1; }
+.workflow-node-card.node-running { border-color: #2563eb; }
+.workflow-node-card.node-completed { border-color: #16a34a; }
+.workflow-node-card.node-failed { border-color: #b91c1c; }
+.workflow-node-card .node-state { font-size: 9px; color: #475569; }
+.tone-blue .react-flow__handle { background: var(--node-blue); box-shadow: 0 0 0 1px var(--node-blue); }.tone-teal .react-flow__handle { background: var(--node-teal); box-shadow: 0 0 0 1px var(--node-teal); }.tone-violet .react-flow__handle { background: var(--node-violet); box-shadow: 0 0 0 1px var(--node-violet); }.tone-amber .react-flow__handle { background: var(--node-amber); box-shadow: 0 0 0 1px var(--node-amber); }.tone-green .react-flow__handle { background: var(--node-green); box-shadow: 0 0 0 1px var(--node-green); }
+.react-flow__edge-path { stroke: #8291a6; stroke-width: 1.7; }
+.react-flow__edge.selected .react-flow__edge-path, .react-flow__edge:focus .react-flow__edge-path { stroke: #2563eb; stroke-width: 2.3; }
+.react-flow__controls { overflow: hidden; border: 1px solid #d8e1ed; border-radius: 6px; background: #fff; box-shadow: 0 1px 3px #0f172a12; }
+.react-flow__controls-button { width: 25px; height: 25px; border-bottom: 1px solid #e7ecf2; background: #fff; fill: #526176; }
+.react-flow__controls-button:hover { background: #f1f5f9; }
+.react-flow__minimap { border: 1px solid #d8e1ed; border-radius: 6px; background: #fff; box-shadow: 0 1px 3px #0f172a10; }
+.react-flow__minimap-mask { fill: rgba(241, 245, 249, .75); }
+.react-flow__attribution { opacity: .45; font-size: 8px; }
+.react-flow__node:focus-visible { outline: none; }
+.react-flow__node:focus-visible .workflow-node-card { border-color: #2563eb; box-shadow: 0 0 0 3px rgba(37, 99, 235, .22); }
+@media (max-width: 760px) {
+  .react-flow__minimap { display: none; }
+  .react-flow__node-workflowNode { width: 157px; }
+  .workflow-node-card { min-height: 66px; padding: 9px; }
+}
+@media (prefers-reduced-motion: reduce) { .workflow-node-card { transition: none; } }

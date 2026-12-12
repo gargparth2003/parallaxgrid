@@ -2,9 +2,9 @@
 
 ## Demo threat model
 
-The public static demo is an untrusted browser session. It has no privileged backend, provider credentials, external AI calls or arbitrary tool execution. Workflow import data is validated against graph limits and rendered with escaped labels. The local Node server binds to loopback, rejects traversal segments and sends a restrictive Content Security Policy and `nosniff` header.
+The public static demo runs in an untrusted browser session. Vercel sends Content Security Policy, frame restrictions and `nosniff` headers. The runtime has no privileged backend, provider credentials, external AI calls or arbitrary tool execution. Imported workflows are validated and normalized before use. React renders labels as text.
 
-The engine enforces graph node/edge, input/output, model-call and duration bounds and an explicit simulation provider/region policy. Secret-pattern redaction and prompt-injection inspection are heuristic defense-in-depth controls; they are not complete detectors. Browser policies and localStorage are demonstrations, not production authorization or durable audit controls.
+The engine enforces graph, input, output, model call, retry and duration bounds. It checks the provider and region before primary and fallback calls. Recognized secret patterns are redacted. Browser history retains execution metadata and excludes request and response payloads. The heuristic prompt inspector and local policies demonstrate specific rules. Production authorization and durable auditing require a separate server runtime.
 
 ## Production requirements
 

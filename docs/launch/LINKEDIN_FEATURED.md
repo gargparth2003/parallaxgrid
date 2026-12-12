@@ -1,1 +1,5 @@
-ParallaxGrid is a simulation-only AI orchestration demo by Parth Garg. It includes a React Flow workflow editor, bounded DAG engine, synthetic policy checks, four runnable templates and local execution history. It requires no API credentials and makes no billable model calls. Source: https://github.com/gargparth2003/parallaxgrid · Demo: https://parallaxgrid-parth.vercel.app · Case study: https://parthgarg.vercel.app/projects/parallaxgrid
+# LinkedIn Featured description
+
+ParallaxGrid is a browser based AI workflow control plane by Parth Garg. Edit a workflow, test a security policy, and follow retries and policy checked fallback in the execution timeline. The public demo uses deterministic local inference and requires no credentials.
+
+[Demo](https://parallaxgrid-parth.vercel.app) · [Case study](https://parthgarg.vercel.app/projects/parallaxgrid) · [Source](https://github.com/gargparth2003/parallaxgrid) · [Preview image](parallaxgrid-launch.png)

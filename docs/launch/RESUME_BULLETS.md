@@ -1,3 +1,3 @@
-- Built a simulation-only AI workflow control plane using React, TypeScript, Vite and React Flow, with editable DAGs and four credential-free templates.
-- Implemented bounded workflow validation, deterministic simulation, provider policy checks, secret-pattern redaction and circuit-breaker behavior; verified with 8 Node tests and 5 Playwright browser tests, including axe serious/critical checks.
-- Added CI, dependency auditing, container and Kubernetes reference configurations while keeping the public demo free of cloud credentials and paid inference calls.
+- Built an AI workflow control plane with React, TypeScript and React Flow. The editor supports graph validation, persistent node properties, and versioned JSON import and export.
+- Implemented bounded DAG execution, policy checked provider fallback, cancellation, human approval, and an execution timeline. Verified the engine with 16 Node tests and exercised responsive layouts at six viewport widths in Chromium.
+- Published a deterministic, credential free demo on Vercel Hobby. Added GitHub Actions verification, npm dependency auditing, Gitleaks secret scanning, and automated axe checks.

@@ -1,37 +1,25 @@
-# ParallaxGrid release checkpoint
+# ParallaxGrid V8 engineering evidence
 
-Updated: 2026-12-12
+Updated 13 December 2026.
 
-## Verified
+## Product changes
 
-- React 19, TypeScript, Vite and React Flow client with five destinations and an interactive canvas.
-- Four deterministic, credential-free DAG templates; graph connection and movement affect actual workflow validation and execution.
-- Simulation only; no external model calls or provider credentials.
-- Local production build passes; strict TypeScript check passes.
-- Unit tests: 11/11 pass. Playwright: 5/5 pass locally, covering execution, security checks, mobile layout, a full axe WCAG 2.1 A/AA scan on Overview, node creation and validated JSON import.
-- npm audit: 0 vulnerabilities. Gitleaks full-tree scan: no findings (generated dist and browser artifacts are allowlisted).
-- Benchmark, latest run of 100 local simulations on Node v26.13.1 macOS ARM64: p50 0.029 ms, p95 0.135 ms, mean 0.167 ms, 5,991 runs/s. This excludes model/provider latency.
-- Screenshot: docs/evidence/parallaxgrid-overview.png.
-- GitHub: https://github.com/gargparth2003/parallaxgrid; commit afed577 CI run 49006509502 passed.
-- Vercel Hobby deployment: https://parallaxgrid-parth.vercel.app is READY; latest live browser suite passes 5/5.
-- Portfolio: https://parthgarg.vercel.app/projects/parallaxgrid; portfolio commit d6fbf37; quality run 49006210329 passed; route/image return HTTP 200.
-- LinkedIn package is under docs/launch/.
+- Reviewed the previous public app in Chromium. Overview mirrored the editor, runtime history stored individual events without grouping, and Security and Pipelines offered little beyond a raw result or configuration note.
+- Replaced the dark shell with light surfaces, a compact workspace navigator, a request path and quick actions. The editor has a template library, a draggable graph, and node settings. Mobile uses a navigation drawer and stacked panels.
+- Workflow configuration and graph edits feed the shared engine. Browser persistence uses versioned records. Legacy per-template saves are read when valid, and obsolete flat execution events are excluded. Requests and outputs stay out of persistent run history.
+- A run now exposes its real policy events, queued and terminal states, node progress, approvals, cancellations, retry and breaker decisions, and fallback. Operations filters those records and can start deliberate local provider faults.
+- Pipelines shows a verified, dated GitHub Actions snapshot with its SHA and job logs. The snapshot refers to the commit shown on that page.
 
-## Explicitly incomplete
+## Verification
 
-- AWS Bedrock, Azure AI and Google Vertex adapters are reference-only; no cloud connections.
-- Generic bounded retry, allowlist-checked fallback, approval callback and cancellation signal are implemented in the shared engine; UI approval uses a browser confirm dialog. No authenticated server runtime, provider timeout/rate-limit simulation, or durable audit store.
-- Workflow JSON import, duplication, node add/delete/connect/move and workflow naming work; node labels/properties are not editable through a properties drawer.
-- CI has passed on GitHub for commit 52920b2.
-- No tagged v1.0.0 release yet.
-- Deployment is free-tier Vercel Hobby; no paid resources provisioned. Verify current platform usage if usage grows.
+- All 16 Node engine tests, TypeScript checking, and the production build passed. All 15 Chromium tests passed against the built preview. They cover the requested user journeys, all five destinations, all four original templates, and the added approval example. The responsive run checks 1440, 1280, 1024, 768, 390 and 360 px.
+- Automated axe coverage applies WCAG 2.1 A/AA rules on the five destinations and the inspected denial, approval, and execution-detail states.
+- The locked dependency tree has zero reported npm audit vulnerabilities. Gitleaks checks repository history and staged source. See the linked GitHub Actions run in Pipelines for CI status.
+- 100 in-process secure-request runs on Node v26.13.1, macOS ARM64 measured p50 0.050 ms, p95 0.217 ms, mean 0.137 ms. Browser pacing and provider latency are outside that measurement.
+- [Previous public desktop](evidence/baseline/overview-desktop.png) · [Previous public mobile](evidence/baseline/overview-mobile.png) · [V8 editor](evidence/parallaxgrid-workflows.png) · [V8 mobile editor](evidence/parallaxgrid-workflows-mobile.png)
 
-## Remaining before calling v1.0.0 complete
+## Scope
 
-1. Cloud provider adapters and credentials-backed contract boundaries are not implemented.
-2. No actual timeout/rate-limit/invalid-response or policy-denied fallback simulation controls.
-3. No durable server-side execution/audit state or production authorization.
-4. Axe scanned the Overview page for WCAG 2.1 A/AA; no formal site-wide conformance audit.
-5. Do not tag v1.0.0 until these explicitly unmet acceptance items are resolved.
+The production app is a static browser simulation on the existing Vercel Hobby project. Persistent data stays on the device. AWS Bedrock, Azure AI and Vertex are reference entries. Authenticated server execution, cloud credentials, real tool invocation, and durable audit storage remain outside the demo.
 
-Latest ParallaxGrid commit: afed577. Portfolio commit: d6fbf37.
+[Public app](https://parallaxgrid-parth.vercel.app) · [Case study](https://parthgarg.vercel.app/projects/parallaxgrid) · [GitHub Actions](https://github.com/gargparth2003/parallaxgrid/actions)

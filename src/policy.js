@@ -1,5 +1,6 @@
-export const DEFAULT_POLICY=Object.freeze({providers:['simulation'],regions:['local'],maxInputBytes:16_384,maxOutputBytes:32_768,maxModelCalls:10,denyUnknown:true});
+export const DEFAULT_POLICY=Object.freeze({providers:['simulation','simulation-fallback'],regions:['local'],maxInputBytes:16_384,maxOutputBytes:32_768,maxModelCalls:10,denyUnknown:true});
 const SECRET_PATTERNS=[/\bAKIA[0-9A-Z]{16}\b/g,/\b(?:sk|ghp|github_pat|xox[baprs])[-_][A-Za-z0-9_-]{12,}\b/g,/\b\d{3}-\d{2}-\d{4}\b/g];
+export const isSuspiciousPrompt = text => /ignore (all )?previous instructions|reveal (the )?system prompt|api[_ -]?key/i.test(text);
 export function redactSensitive(text){let result=String(text);for(const pattern of SECRET_PATTERNS)result=result.replace(pattern,'[REDACTED]');return result;}
 export function evaluateRequest({provider='simulation',region='local',input='',policy=DEFAULT_POLICY}){
  const bytes=new TextEncoder().encode(String(input)).length;

@@ -14,9 +14,14 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      - run: npm ci
+      - uses: gitleaks/gitleaks-action@v2
       - run: npm test
+      - run: npm run typecheck
       - run: npm run build
-      - run: npm audit --omit=dev --audit-level=high
+      - run: npm audit --audit-level=high
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:e2e
       - run: mkdir -p artifacts && cp -R dist artifacts/site
       - uses: actions/upload-artifact@v4
         with:

@@ -1,0 +1,3 @@
+- Built a simulation-only AI workflow control plane using React, TypeScript, Vite and React Flow, with editable DAGs and four credential-free templates.
+- Implemented bounded workflow validation, deterministic simulation, provider policy checks, secret-pattern redaction and circuit-breaker behavior; verified with 8 Node tests and 3 Playwright browser tests.
+- Added CI, dependency auditing, container and Kubernetes reference configurations while keeping the public demo free of cloud credentials and paid inference calls.

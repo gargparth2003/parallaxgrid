@@ -1,0 +1,3 @@
+[allowlist]
+description = "Generated bundles and browser test artifacts; scan the authored source tree."
+paths = ["dist/.*", "test-results/.*", "playwright-report/.*"]

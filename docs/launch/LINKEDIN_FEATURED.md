@@ -1,0 +1,1 @@
+ParallaxGrid is a simulation-only AI orchestration demo by Parth Garg. It includes a React Flow workflow editor, bounded DAG engine, synthetic policy checks, four runnable templates and local execution history. It requires no API credentials and makes no billable model calls. See the repository README for current verification and limitations.

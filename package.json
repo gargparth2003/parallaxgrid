@@ -4,6 +4,29 @@
   "private": true,
   "description": "Secure multi-cloud AI orchestration and control plane demo",
   "type": "module",
-  "scripts": {"start": "node server.js", "test": "node --test", "build": "node scripts/build.js", "benchmark": "node scripts/benchmark.js", "security": "npm audit --omit=dev"},
-  "engines": {"node": ">=20"}
+  "scripts": {
+    "start": "vite --host 127.0.0.1",
+    "test": "node --test",
+    "test:e2e": "playwright test",
+    "build": "vite build",
+    "typecheck": "tsc --noEmit",
+    "benchmark": "node scripts/benchmark.js",
+    "security": "npm audit --omit=dev"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@xyflow/react": "^13.1.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.0",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.2"
+  }
 }

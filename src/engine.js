@@ -24,6 +24,7 @@ export function validateWorkflow(w) {
   if(order.length!==nodes.length) errors.push('Workflow contains a cycle');
   return errors;
 }
+/** @param {any} workflow @param {any} input @param {{signal?:AbortSignal,onEvent?:(event:any)=>void,policy?:any,provider?:any}} options */
 export async function executeWorkflow(workflow, input, {signal, onEvent=()=>{}, policy=DEFAULT_POLICY, provider=createSimulationProvider()}={}) {
   const errors=validateWorkflow(workflow); if(errors.length) throw new Error(errors.join('; '));
   if(new TextEncoder().encode(JSON.stringify(input)).length>LIMITS.input) throw new Error('Input exceeds 16 KB');

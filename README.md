@@ -6,9 +6,10 @@ ParallaxGrid is a zero-cost portfolio demo for bounded AI workflow orchestration
 
 ## Run locally
 
-Requires Node.js 20 or newer. No install step or API key is required.
+Requires Node.js 20 or newer. Install the locked dependencies once; no API key is required.
 
 ```sh
+npm ci
 npm start
 # open http://127.0.0.1:4173
 ```
@@ -24,6 +25,6 @@ Run checks with `npm test`, `npm run build`, and `npm run benchmark`.
 
 ## Architecture and limitations
 
-The UI is dependency-free JavaScript and CSS; `src/engine.js` is a shared ES module used in the browser and Node tests. Cloud adapters are not implemented: AWS Bedrock, Azure AI and Google Vertex are reference-only and shown disconnected. There is no server-side authorization, persistent audit store, real model inference, Terraform deployment, browser automation or external service verification. Prompt inspection uses heuristics and is not a security guarantee. Local browser storage is not a trusted security boundary.
+The UI uses React, TypeScript, Vite and React Flow; `src/engine.js` is shared with Node tests. Cloud adapters are not implemented: AWS Bedrock, Azure AI and Google Vertex are reference-only and shown disconnected. There is no server-side authorization, persistent audit store, real model inference, Terraform deployment, or external provider verification. Prompt inspection uses heuristics and is not a security guarantee. Local browser storage is not a trusted security boundary.
 
 See [security controls](SECURITY.md), [architecture decisions](docs/ARCHITECTURE_DECISIONS.md), [progress](docs/PROGRESS.md), [infrastructure references](infra/) and [interview guide](docs/INTERVIEW_GUIDE.md).

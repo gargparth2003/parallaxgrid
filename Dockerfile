@@ -1,9 +1,11 @@
-FROM node:22-alpine
-ENV NODE_ENV=production PORT=4173
+FROM node:22-alpine AS build
 WORKDIR /app
-COPY package.json server.js ./
-COPY public ./public
+COPY package.json package-lock.json ./
+RUN npm ci
+COPY index.html vite.config.ts tsconfig.json ./
 COPY src ./src
-USER node
-EXPOSE 4173
-CMD ["node","server.js"]
+COPY public ./public
+RUN npm run build
+FROM nginx:1.27-alpine
+COPY --from=build /app/dist /usr/share/nginx/html
+EXPOSE 80

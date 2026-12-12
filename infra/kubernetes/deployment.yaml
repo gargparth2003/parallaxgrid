@@ -1,0 +1,23 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: parallaxgrid-demo
+spec:
+  replicas: 1
+  selector:
+    matchLabels: { app: parallaxgrid-demo }
+  template:
+    metadata:
+      labels: { app: parallaxgrid-demo }
+    spec:
+      automountServiceAccountToken: false
+      containers:
+        - name: web
+          image: parallaxgrid:local
+          ports: [{ name: http, containerPort: 4173 }]
+          securityContext: { allowPrivilegeEscalation: false, readOnlyRootFilesystem: true, runAsNonRoot: true, capabilities: { drop: [ALL] } }
+          resources:
+            requests: { cpu: 50m, memory: 64Mi }
+            limits: { cpu: 250m, memory: 128Mi }
+          readinessProbe: { httpGet: { path: /, port: http }, initialDelaySeconds: 2 }
+          livenessProbe: { httpGet: { path: /, port: http }, initialDelaySeconds: 5 }

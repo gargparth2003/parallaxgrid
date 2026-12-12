@@ -4,6 +4,6 @@
   "private": true,
   "description": "Secure multi-cloud AI orchestration and control plane demo",
   "type": "module",
-  "scripts": {"start": "node server.js", "test": "node --test", "build": "node scripts/build.js", "security": "npm audit --omit=dev"},
+  "scripts": {"start": "node server.js", "test": "node --test", "build": "node scripts/build.js", "benchmark": "node scripts/benchmark.js", "security": "npm audit --omit=dev"},
   "engines": {"node": ">=20"}
 }
